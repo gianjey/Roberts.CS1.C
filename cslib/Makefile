@@ -13,7 +13,7 @@ OBJECTS = \
 CSLIB = libcs.a
 
 CC = gcc
-CFLAGS = -g -I. $(CCFLAGS)
+CFLAGS = -g -std=gnu11 -I. $(CCFLAGS)
 
 # ***************************************************************
 # Entry to bring the package up to date
