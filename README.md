@@ -4,6 +4,8 @@
 
 ## About this repository
 
+<img src="images/cover.jpg" alt="Cover of The Art and Science of C by Eric S. Roberts" width="200" align="right">
+
 This is a fork of [xuehao/Roberts.CS1.C](https://github.com/xuehao/Roberts.CS1.C). It packages the `cslib` library that Eric Roberts wrote for his textbooks *The Art and Science of C: A Library-Based Approach* and *Programming Abstractions in C: A Second Course in Computer Science*, so that it can be built with `gcc` and `make` as a static library, `libcs.a`. The library sources are by Eric Roberts (the file headers are dated 1994); the makefiles, the repository layout and the README below, written in English and Chinese, are by xuehao (December 2019). The repository carries a GPL-3.0 `LICENSE` file.
 
 What the repository contains:
@@ -22,6 +24,15 @@ What the repository contains:
 The build and usage steps are in the original README below.
 
 Build check (29 December 2026, MinGW gcc 15.2 and `mingw32-make` on Windows, run from a POSIX shell). The original `Makefile` of `cslib` failed with a plain `make`: gcc 15 uses the C23 standard by default, where `bool` is a keyword, and `genlib.h` defines its own `bool` type. In this fork the `Makefile` now passes `-std=gnu11`, and `make` builds `libcs.a` and the `root` folder; `house.c` then builds with the `Makefile` of `test-cslib` and, when run, writes `graphics.ps`. The 90 example programs in `archive.zip` pass a syntax check (`gcc -std=gnu89 -fsyntax-only`) with the headers of `cslib`; they were not linked or run, and the other implementations in the archive were not built. No other file was changed.
+
+On 30 December 2026 the library was built again with the same tools, and three programs were run with it: `house.c` of `test-cslib`, and two of the example programs of `archive.zip`, `calendar.c` (chapter 5) and `piglatin.c` with its `scanner.c` (chapter 10), compiled with `gcc -std=gnu89` and linked with `libcs.a`.
+
+| | |
+|---|---|
+| <img src="images/make-cslib.png" alt="Output of make in the cslib folder: the six sources are compiled, libcs.a is created and moved into root/lib" width="460"><br>`make` in `cslib`: it builds `libcs.a` and the `root` folder | <img src="images/house.png" alt="Line drawing of a house with a door and four windows" width="300"><br>The drawing made by `test-cslib/house.c`, converted to an image from the `graphics.ps` file that the program writes |
+| <img src="images/example-programs.png" alt="Console output of calendar.c, which prints the calendar of a year, and of piglatin.c, which translates a line into Pig Latin" width="330"><br>Two example programs of the archive that use `simpio`, `strlib` and `genlib`: `calendar.c` and `piglatin.c` (the calendar is cut after February) | |
+
+The cover is a small reproduction, shown only to identify the book; it belongs to its publisher and is not covered by the license of this repository.
 
 ---
 
